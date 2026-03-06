@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>City Gate at Serpong CBD | Montana Property</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome (for icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --navy: #1E2388;
+            --navy-dark: #11146e;
+            --gold: #F5A300;
+            --gold-hover: #e09500;
+            --white: #FFFFFF;
+            --light-gray: #f8f9fa;
+            --text-dark: #333333;
+            --text-light: #666666;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--white);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 100px 0;
+        }
+
+        h1, h2, h3 {
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        /* NAVBAR */
+        nav {
+            background: white;
+            padding: 10px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-link {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        .logo-img {
+            height: 65px; /* Ukuran logo di header */
+            width: auto;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+
+        .logo-img:hover {
+            transform: scale(1.05);
+        }
+
+        /* BUTTONS */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 32px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            gap: 10px;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-gold {
+            background: var(--gold);
+            color: var(--navy);
+        }
+
+        .btn-gold:hover {
+            background: var(--navy);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .btn-white {
+            background: white;
+            color: var(--navy);
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .btn-white:hover {
+            background: var(--navy);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* HERO SECTION */
+        .hero {
+            position: relative;
+            min-height: 90vh;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+                        url("https://uploads.onecompiler.io/44fbc5hxk/44fbbpqyz/urban%20symphonia_CL_c03a_6000_260212_.jpeg");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            align-items: center;
+            color: white;
+            text-align: center;
+            padding-top: 120px;
+        }
+
+        .hero h1 {
+            font-size: clamp(32px, 5vw, 56px);
+            margin-bottom: 24px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            opacity: 0.9;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* FEATURES SECTION */
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 36px;
+            color: var(--navy);
+            margin-bottom: 15px;
+        }
+
+        .section-title .divider {
+            width: 80px;
+            height: 4px;
+            background: var(--gold);
+            margin: 0 auto;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            overflow: hidden;
+            transition: all 0.4s ease;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .card-img {
+            height: 240px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .card:hover .card-img img {
+            transform: scale(1.1);
+        }
+
+        .card-content {
+            padding: 30px;
+            flex-grow: 1;
+        }
+
+        .card-content i {
+            font-size: 24px;
+            color: var(--gold);
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .card h3 {
+            font-size: 22px;
+            color: var(--navy);
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            color: var(--text-light);
+            font-size: 15px;
+        }
+
+        /* NAVY SECTION */
+        .navy-section {
+            background: var(--navy);
+            color: white;
+        }
+
+        .navy-section .section-title h2 {
+            color: white;
+        }
+
+        .unit-price {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--gold);
+            margin-top: 15px;
+            display: block;
+        }
+
+        /* INVESTMENT SECTION */
+        .invest-section {
+            background: var(--light-gray);
+        }
+
+        .invest-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .invest-item {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            border-bottom: 4px solid transparent;
+            transition: 0.3s;
+        }
+
+        .invest-item:hover {
+            border-bottom-color: var(--gold);
+            background: white;
+        }
+
+        .invest-item i {
+            font-size: 32px;
+            color: var(--navy);
+            margin-bottom: 20px;
+        }
+
+        /* CTA SECTION */
+        .cta {
+            background: var(--gold);
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .cta h2 {
+            font-size: clamp(24px, 4vw, 36px);
+            color: var(--navy);
+            margin-bottom: 15px;
+        }
+
+        .cta p {
+            font-size: 18px;
+            color: var(--navy);
+            margin-bottom: 30px;
+            opacity: 0.8;
+        }
+
+        /* FOOTER */
+        footer {
+            background: var(--navy-dark);
+            color: white;
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-info {
+            max-width: 400px;
+        }
+
+        .footer-logo {
+            height: 80px; /* Ukuran logo di footer */
+            width: auto;
+            margin-bottom: 20px;
+            filter: brightness(0) invert(1); /* Membuat logo hitam menjadi putih agar kontras di latar biru */
+        }
+
+        .footer-info h4 {
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+
+        .footer-links h4 {
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--gold);
+        }
+
+        .copyright {
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+            font-size: 14px;
+            color: rgba(255,255,255,0.5);
+        }
+
+        /* MOBILE OPTIMIZATION */
+        @media (max-width: 768px) {
+            section {
+                padding: 70px 0;
+            }
+            .hero {
+                padding-top: 100px;
+                text-align: center;
+            }
+            .hero-btns {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .nav-content {
+                padding: 5px 20px;
+            }
+            .nav-content .btn {
+                padding: 8px 15px;
+                font-size: 12px;
+            }
+            .logo-img {
+                height: 50px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <nav>
+        <div class="container nav-content">
+            <a href="#" class="https://uploads.onecompiler.io/44fbc5hxk/44fdvnahk/logo%20montana%20no%20BG.png">
+                <!-- Prioritas menggunakan aset yang diunggah, fallback ke link yang Anda berikan -->
+                <img src="https://uploads.onecompiler.io/44fbc5hxk/44fdvnahk/logo%20montana%20no%20BG.png" alt="Logo Montana Property" class="logo-img">
+            </a>
+            <a href="https://wa.me/6285352528838" class="btn btn-gold" style="padding: 10px 25px; font-size: 14px;">
+                <i class="fab fa-whatsapp"></i> Hubungi Kami
+            </a>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header class="hero">
+        <div class="container">
+            <h1>City Gate at Serpong CBD</h1>
+            <p>Eksklusif Ruko & Office 6 Lantai di Jantung CBD dengan 3 Akses Boulevard Utama. Definisi baru untuk pusat bisnis strategis di Gading Serpong.</p>
+            <div class="hero-btns">
+                <a href="https://drive.google.com/drive/folders/14ztlW0GgW4dEL6Au2M9IKLRn3Gd9m_tD?usp=drive_link" class="btn btn-gold">
+                    <i class="fas fa-file-invoice-dollar"></i> Unduh Pricelist
+                </a>
+                <a href="https://wa.me/6285352528838" class="btn btn-white">
+                    <i class="fas fa-phone-alt"></i> Konsultasi Gratis
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ABOUT SECTION -->
+    <section id="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>Tentang City Gate</h2>
+                <div class="divider"></div>
+               </div>
+
+            <div class="grid">
+                <div class="card">
+                    <div class="card-img">
+                        <img src="https://uploads.onecompiler.io/44fbc5hxk/44fdvnahk/urban%20symphonia%20BEV%206_C05+MOBIL_260223%20revisi%20area%20parkir.jpg%20(1).jpeg" alt="Lokasi Premium">
+                    </div>
+                    <div class="card-content">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <h3>Lokasi Premium</h3>
+                        <p>Berada tepat di Serpong CBD, titik temu strategis antara Gading Serpong, BSD City, Alam Sutera, dan Karawaci.</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-img">
+                      <a href="suite.html" style="text-decoration:none; color:inherit;">
+                        <img src="https://uploads.onecompiler.io/44fbc5hxk/44fbbpqyz/ChatGPT%20Image%20Mar%203,%202026,%2009_36_06%20AM.png" alt="Konektivitas">
+                    </div>
+                    <div class="card-content">
+                        <i class="fas fa-road"></i>
+                        <h3>Konektivitas Tinggi</h3>
+                        <p>Dikelilingi 3 akses boulevard serta kedekatan dengan rencana MRT East-West Phase 2 yang menjamin capital gain tinggi.</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-img">
+                        <img src="https://uploads.onecompiler.io/44fbc5hxk/44fbbpqyz/ChatGPT%20Image%20Mar%203,%202026,%2009_36_06%20AM.png" alt="Fasilitas">
+                    </div>
+                    <div class="card-content">
+                        <i class="fas fa-charging-station"></i>
+                        <h3>Fasilitas Modern</h3>
+                        <p>Dilengkapi sistem parkir 5 lapis, EV Charging Station pertama di kawasan, dan akses jalan kaki ke lifestyle hub THE HOOD.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- UNIT TYPES -->
+    <section id="unit" class="navy-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Pilihan Uni</h2>
+                <div class="divider"></div>
+            </div>
+          
+                <div class="grid">
+                <div class="card">
+                    <div class="card-img">
+                        <img src="https://uploads.onecompiler.io/44fbc5hxk/44fbbpqyz/urban%20symphonia_CL_c02a_260212%20AA%20_%20revisi%20kanopi%202%20dengan%20PJU.jpeg" alt="City Gate Graha">
+                    </div>
+                     <a href="graha.html" style="text-decoration:none; color:inherit;">
+                       <div class="card-content">
+                        <h3>City Gate Graha</h3>
+                        <p>Ruko premium untuk flagship store atau kantor pusat.</p>
+                        <p style="margin-top: 10px;"><strong>Tersedia:</strong> 6x18 & 8.5x18</p>
+                        <span class="unit-price">Mulai Rp 8,2 Milyar</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                  <div class="card-img">
+                    <a href="Suite.html" style="text-decoration:none; color:inherit;">
+                        <img src="https://uploads.onecompiler.io/44fbc5hxk/44fbbpqyz/urban%20symphonia_CL_c02a_260212%20AA%20_%20revisi%20kanopi%202%20dengan%20PJU.jpeg" alt="Office Suite">
+                    </div>
+                    <div class="card-content">
+                        <h3>Office Suite</h3>
+                        <p>Ruang kantor eksklusif dengan layout yang fleksibel dan mewah.</p>
+                        <p style="margin-top: 10px;"><strong>Tersedia:</strong> 10x22 & 12x22</p>
+                        <span class="unit-price">Mulai Rp 19,3 Milyar</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                  <a href="commercial.html" style="text-decoration:none; color:inherit;">
+                    <div class="card-img">
+                        <img src="https://uploads.onecompiler.io/44fbc5hxk/44fbbpqyz/urban%20symphonia_semi%20bev%20c01b_6000_260224_.jpg.jpeg" alt="Commercial Lot">
+                    </div>
+                    <div class="card-content">
+                        <h3>Commercial Lot</h3>
+                        <p>Kavling komersial siap bangun untuk bisnis skala besar.</p>
+                        <p style="margin-top: 10px;"><strong>Serah Terima:</strong> 24 Bulan</p>
+                        <span class="unit-price">Mulai Rp 8,8 Milyar</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INVESTMENT ADVANTAGES -->
+    <section class="invest-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Kenapa Berinvestasi Di Sini?</h2>
+                <div class="divider"></div>
+            </div>
+
+            <div class="invest-grid">
+                <div class="invest-item">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>Growth Area</h3>
+                    <p>Kawasan pengembangan mandiri seluas 8.000+ hektar dengan pertumbuhan pesat.</p>
+                </div>
+                <div class="invest-item">
+                    <i class="fas fa-users"></i>
+                    <h3>High Traffic</h3>
+                    <p>Dikelilingi oleh ribuan hunian mapan yang menjadi basis konsumen potensial.</p>
+                </div>
+                <div class="invest-item">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Secure Investment</h3>
+                    <p>Dikembangkan oleh developer terpercaya dengan legalitas yang aman dan terjamin.</p>
+                </div>
+                <div class="invest-item">
+                    <i class="fas fa-utensils"></i>
+                    <h3>Lifestyle Hub</h3>
+                    <p>Hanya selangkah menuju THE HOOD dengan 55+ tenant F&B ternama.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA SECTION -->
+    <section class="cta">
+        <div class="container">
+            <h2>Miliki Unit Anda Sebelum Kehabisan</h2>
+            <p>Unit sangat terbatas. Amankan posisi bisnis terbaik Anda di City Gate Serpong CBD hari ini.</p>
+            <a href="https://wa.me/6285352528838" class="btn btn-white" style="background: var(--navy); color: white; padding: 18px 45px; font-size: 18px;">
+                <i class="fab fa-whatsapp"></i> Dapatkan Penawaran Khusus
+            </a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <img src="https://uploads.onecompiler.io/44fbc5hxk/44fdvnahk/logo%20montana%20no%20BG.png" alt="Logo Montana Property Putih" class="footer-logo">
+                    <p> Mitra terpercaya Anda dalam menemukan properti komersial dan hunian premium di kawasan berkembang.</p>
+                    <div style="margin-top: 25px; font-size: 20px;">
+                        <a href="https://www.instagram.com/montana_property/" style="color: white; margin-right: 15px;"><i class="fab fa-instagram"></i></a>
+                        <a href="#" style="color: white; margin-right: 15px;"><i class="fab fa-facebook"></i></a>
+                        <a href="#" style="color: white;"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Tautan Cepat</h4>
+                    <ul>
+                        <li><a href="#">Beranda</a></li>
+                        <li><a href="#about">Tentang Kami</a></li>
+                        <li><a href="#unit">Tipe Unit</a></li>
+                        <li><a href="https://wa.me/6285352528838">Hubungi Kami</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Kontak Kami</h4>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt" style="margin-right: 10px;"></i> Serpong CBD, Banten</li>
+                        <li><i class="fas fa-phone" style="margin-right: 10px;"></i> +62 853-5252-8838</li>
+                        <li><i class="fas fa-envelope" style="margin-right: 10px;"></i> info@montanaproperty.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2026 Montana Property. Hak Cipta Dilindungi Undang-Undang.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simple scroll reveal effect
+        window.addEventListener('scroll', function() {
+            const cards = document.querySelectorAll('.card, .invest-item');
+            cards.forEach(card => {
+                const cardTop = card.getBoundingClientRect().top;
+                if (cardTop < window.innerHeight - 100) {
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }
+            });
+        });
+
+        // Initialize cards state
+        document.querySelectorAll('.card, .invest-item').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            card.style.transition = 'all 0.6s ease-out';
+        });
+
+        // Trigger first check
+        window.dispatchEvent(new Event('scroll'));
+    </script>
+</body>
+</html>

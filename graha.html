@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>City Gate Graha | Montana Property</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+
+body{
+margin:0;
+font-family:'Poppins',sans-serif;
+background:#f8f9fa;
+color:#333;
+}
+
+.container{
+max-width:1200px;
+margin:auto;
+padding:140px 20px 80px 20px;
+}
+
+h1{
+font-size:36px;
+color:#1E2388;
+margin-bottom:20px;
+}
+
+.detail-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:40px;
+align-items:center;
+}
+
+.detail-info{
+background:white;
+padding:35px;
+border-radius:14px;
+box-shadow:0 10px 30px rgba(0,0,0,0.08);
+}
+
+.price{
+font-size:26px;
+font-weight:700;
+color:#F5A300;
+margin:15px 0;
+}
+
+.spec{
+margin-top:20px;
+}
+
+.spec li{
+margin-bottom:10px;
+}
+
+/* BUTTON */
+
+.btn{
+display:inline-flex;
+align-items:center;
+gap:10px;
+padding:14px 30px;
+border-radius:40px;
+text-decoration:none;
+font-weight:600;
+background:#1E2388;
+color:white;
+margin-top:20px;
+}
+
+/* SLIDER */
+
+.slider{
+position:relative;
+overflow:hidden;
+border-radius:14px;
+}
+
+.slides{
+display:flex;
+transition:transform 0.5s ease;
+}
+
+.slides img{
+width:100%;
+flex-shrink:0;
+}
+
+.slider-btn{
+position:absolute;
+top:50%;
+transform:translateY(-50%);
+background:rgba(0,0,0,0.4);
+border:none;
+color:white;
+width:40px;
+height:40px;
+border-radius:50%;
+cursor:pointer;
+}
+
+.prev{
+left:10px;
+}
+
+.next{
+right:10px;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+.detail-grid{
+grid-template-columns:1fr;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<nav style="background: white; padding: 10px 0; position: fixed; width: 100%; top: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.1); font-family: 'Poppins', sans-serif;">
+<div style="max-width: 1200px; margin: auto; padding: 0 20px; display: flex; justify-content: space-between; align-items: center;">
+<a href="index.html" style="display: flex; align-items: center; text-decoration: none;">
+<img src="https://uploads.onecompiler.io/44fbc5hxk/44fdvnahk/logo%20montana%20no%20BG.png" style="height:65px">
+</a>
+
+<a href="https://wa.me/6285352528838" style="display:inline-flex;align-items:center;padding:10px 25px;border-radius:50px;background:#F5A300;color:#1E2388;text-decoration:none;font-weight:600;">
+<i class="fab fa-whatsapp"></i>&nbsp Hubungi Kami
+</a>
+</div>
+</nav>
+
+<!-- CONTENT -->
+
+<section class="container">
+
+<div class="detail-grid">
+
+<!-- SLIDER FOTO -->
+<div class="slider">
+
+<div class="slides" id="slider">
+
+<img src="https://uploads.onecompiler.io/44fbc5hxk/44fbbpqyz/urban%20symphonia_CL_c02a_260212%20AA%20_%20revisi%20kanopi%202%20dengan%20PJU.jpeg">
+
+<img src="https://uploads.onecompiler.io/44fbc5hxk/44fdyjjb6/Screenshot%202026-03-05%20125801.png">
+
+<img src="https://uploads.onecompiler.io/44fbc5hxk/44fdyjjb6/Screenshot%202026-03-05%20125721.png">
+
+</div>
+
+<button class="slider-btn prev" onclick="prevSlide()">
+<i class="fas fa-chevron-left"></i>
+</button>
+
+<button class="slider-btn next" onclick="nextSlide()">
+<i class="fas fa-chevron-right"></i>
+</button>
+
+</div>
+
+<!-- INFO UNIT -->
+
+<div class="detail-info">
+
+<h1>City Gate Graha</h1>
+
+<p>Ruko premium 6 lantai yang dirancang untuk flagship business, kantor pusat, ataupun investasi komersial dengan visibilitas maksimal di Serpong CBD.</p>
+
+<div class="price">
+Mulai Rp 8,2 Milyar
+</div>
+
+<ul class="spec">
+
+<li><strong>Jumlah Lantai :</strong> 6 Lantai</li>
+
+<li><strong>Ukuran :</strong> 6 x 18 m</li>
+
+<li><strong>Tipe Besar :</strong> 8.5 x 18 m</li>
+
+<li><strong>Lokasi :</strong> Serpong CBD</li>
+
+<li><strong>Parkir :</strong> 3 Layer Parking System</li>
+
+</ul>
+
+<a href="https://wa.me/6285352528838" class="btn">
+<i class="fab fa-whatsapp"></i>
+Tanya Unit Tersedia
+
+
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+<script>
+
+let slideIndex = 0;
+
+const slides = document.getElementById("slider");
+
+const totalSlides = slides.children.length;
+
+function updateSlide(){
+
+slides.style.transform = `translateX(-${slideIndex * 100}%)`;
+
+}
+
+function nextSlide(){
+
+slideIndex++;
+
+if(slideIndex >= totalSlides){
+
+slideIndex = 0;
+
+}
+
+updateSlide();
+
+}
+
+function prevSlide(){
+
+slideIndex--;
+
+if(slideIndex < 0){
+
+slideIndex = totalSlides - 1;
+
+}
+
+updateSlide();
+
+}
+
+</script>
+
+</body>
+</html>
+<!-- Bagian Footer -->
+<footer style="background: #11146e; color: white; padding: 60px 0 30px; font-family: 'Poppins', sans-serif;">
+    <div style="max-width: 1200px; margin: auto; padding: 0 20px;">
+        <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 40px; margin-bottom: 40px;">
+            
+            <!-- Info Brand -->
+            <div style="max-width: 400px;">
+                <img src="https://uploads.onecompiler.io/44fbc5hxk/44fdvnahk/logo%20montana%20no%20BG.png" alt="Logo Montana Property Putih" style="height: 80px; width: auto; margin-bottom: 20px; filter: brightness(0) invert(1);">
+                <p style="font-size: 14px; color: white; line-height: 1.6;">
+                    Mitra terpercaya Anda dalam menemukan properti komersial dan hunian premium di kawasan berkembang.
+                </p>
+                <div style="margin-top: 25px; font-size: 20px; display: flex; gap: 15px;">
+                    <a href="#" style="color: white; text-decoration: none;"><i class="fab fa-instagram"></i></a>
+                    <a href="#" style="color: white; text-decoration: none;"><i class="fab fa-facebook"></i></a>
+                    <a href="#" style="color: white; text-decoration: none;"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+
+            <!-- Tautan Cepat -->
+            <div>
+                <h4 style="font-size: 18px; margin-bottom: 20px; color: white;">Tautan Cepat</h4>
+                <ul style="list-style: none; padding: 0;">
+                    <li style="margin-bottom: 10px;"><a href="#" style="color:white; text-decoration: none; font-size: 14px;">Beranda</a></li>
+                    <li style="margin-bottom: 10px;"><a href="#about" style="color: white; text-decoration: none; font-size: 14px;">Tentang Kami</a></li>
+                    <li style="margin-bottom: 10px;"><a href="#unit" style="color: white; text-decoration: none; font-size: 14px;">Tipe Unit</a></li>
+                    <li style="margin-bottom: 10px;"><a href="https://wa.me/6285352528838" style="color: white; text-decoration: none; font-size: 14px;">Hubungi Kami</a></li>
+                </ul>
+            </div>
+
+            <!-- Kontak -->
+            <div>
+                <h4 style="font-size: 18px; margin-bottom: 20px; color: white;">Kontak Kami</h4>
+                <ul style="list-style: none; padding: 0; font-size: 14px; color: white;">
+                    <li style="margin-bottom: 12px; display: flex; align-items: center; gap: 10px;">
+                        <i class="fas fa-map-marker-alt" style="color: white;"></i> Serpong CBD, Banten
+                    </li>
+                    <li style="margin-bottom: 12px; display: flex; align-items: center; gap: 10px;">
+                        <i class="fas fa-phone" style="color: white;"></i> +62 853-5252-8838
+                    </li>
+                    <li style="margin-bottom: 12px; display: flex; align-items: center; gap: 10px;">
+                        <i class="fas fa-envelope" style="color: white;"></i> info@montanaproperty.com
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Copyright -->
+        <div style="padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.1); text-align: center; font-size: 13px; color: rgba(255,255,255,0.5);">
+            <p>&copy; 2026 Montana Property. Hak Cipta Dilindungi Undang-Undang.</p>
+        </div>
+    </div>
+</footer>
